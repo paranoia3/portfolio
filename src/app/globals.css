@@ -1,37 +1,43 @@
 @import "tailwindcss";
 
+/* Тёплая «бумажная» гамма лабораторного журнала, один чернильный акцент.
+   Цвет на странице дают только скриншоты проектов. */
 :root {
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --ink: #16171a;
-  --muted: #5d6068;
-  --line: #e2ded5;
-  --accent: #1f5c4a;
-  --accent-soft: #e3eee9;
+  --bg: #f7f4ee;
+  --surface: #fdfbf7;
+  --raised: #efe9df;
+  --ink: #1f1b16;
+  --muted: #5e554a;
+  --faint: #7b7266;
+  --line: color-mix(in srgb, var(--ink) 10%, transparent);
+  --accent: #2d4f8f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111312;
-    --surface: #1a1d1b;
-    --ink: #ecebe6;
-    --muted: #a1a49f;
-    --line: #2c302d;
-    --accent: #7fc8ad;
-    --accent-soft: #1d2e28;
+    --bg: #161513;
+    --surface: #1c1a18;
+    --raised: #262421;
+    --ink: #efe9de;
+    --muted: #aaa398;
+    --faint: #8a847a;
+    --accent: #9db3e0;
   }
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-raised: var(--raised);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-manrope);
-  --font-mono: var(--font-jetbrains);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plex-mono);
+  --font-serif: var(--font-literata);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -41,10 +47,24 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-plex), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
 }
