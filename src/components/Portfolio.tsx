@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Content, Project } from "@/content/types";
 import { Gallery } from "./Gallery";
 
@@ -33,6 +34,38 @@ function ProjectCard({ p, c }: { p: Project; c: Content }) {
       {p.shots && (
         <div className="mt-8">
           <Gallery shots={p.shots} title={p.title} label={c.ui.gallery} openFull={c.ui.openFull} />
+        </div>
+      )}
+
+      {p.figure && (
+        <figure className="mt-8">
+          <Image
+            src={p.figure.src}
+            alt={`${p.title}: ${p.figure.caption}`}
+            width={p.figure.width}
+            height={p.figure.height}
+            sizes="(min-width: 1024px) 760px, 100vw"
+            className="w-full rounded-xl border border-line"
+          />
+          <figcaption className="mt-3 text-sm text-muted">{p.figure.caption}</figcaption>
+        </figure>
+      )}
+
+      {p.phones && (
+        <div className="mt-6 grid grid-cols-3 gap-3 sm:gap-5">
+          {p.phones.map(s => (
+            <figure key={s.src}>
+              <Image
+                src={s.src}
+                alt={`${p.title}: ${s.caption}`}
+                width={s.width}
+                height={s.height}
+                sizes="(min-width: 1024px) 240px, 33vw"
+                className="w-full rounded-2xl border border-line"
+              />
+              <figcaption className="mt-2 text-xs text-muted sm:text-sm">{s.caption}</figcaption>
+            </figure>
+          ))}
         </div>
       )}
 

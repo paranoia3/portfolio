@@ -17,6 +17,8 @@ export type Project = {
   links?: Link[];
   note?: string;
   shots?: Shot[];
+  figure?: Shot;
+  phones?: Shot[];
 };
 
 export type Content = {

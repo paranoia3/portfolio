@@ -113,6 +113,26 @@ export const ru: Content = {
       stack: ["Python", "Django", "DRF", "PostgreSQL", "Redis", "Celery"],
       links: [{ label: "Документация на GitHub", href: "https://github.com/paranoia3/doctor-appointment-system" }],
     },
+    {
+      id: "yba8",
+      title: "Yba8",
+      meta: "2026 · личный проект для себя",
+      summary:
+        "Музыкальный плеер для Android и Windows, который я сделал для себя. В нём поиск, плейлисты, лента треков в стиле TikTok, тексты песен и импорт плейлистов по ссылке. Делал вместе с Gemini.",
+      points: [
+        "Android-версия на Kotlin, Jetpack Compose и Media3: фоновое воспроизведение, управление с гарнитуры и из уведомления, виджет на рабочий стол.",
+        "В ленте следующий трек заранее подгружается в память, поэтому свайп переключает его без паузы.",
+        "Версию для Windows перенёс на Compose Desktop. Звук играет через mpv, приложение управляет им через именованный канал Windows. Резервные копии совместимы с Android-версией.",
+      ],
+      stack: ["Kotlin", "Jetpack Compose", "Media3", "Compose Desktop", "OkHttp", "mpv"],
+      note: "Приложение только для личного использования, код не публикую.",
+      figure: { src: "/screenshots/yba8/desktop-home.webp", width: 1550, height: 962, caption: "Версия для Windows" },
+      phones: [
+        { src: "/screenshots/yba8/phone-home.webp", width: 576, height: 1145, caption: "Главная" },
+        { src: "/screenshots/yba8/phone-feed.webp", width: 576, height: 1145, caption: "Настройка ленты" },
+        { src: "/screenshots/yba8/phone-library.webp", width: 576, height: 1145, caption: "Медиатека" },
+      ],
+    },
   ],
   ai: {
     intro:
