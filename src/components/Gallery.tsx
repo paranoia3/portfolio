@@ -29,7 +29,7 @@ export function Gallery({ shots, title, label, openFull }: Props) {
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-line bg-surface"
+        className="relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-surface"
         aria-label={`${openFull}: ${shot.caption}`}
       >
         <Image
@@ -37,12 +37,12 @@ export function Gallery({ shots, title, label, openFull }: Props) {
           alt={`${title}: ${shot.caption}`}
           fill
           sizes="(min-width: 1024px) 960px, 100vw"
-          className="object-contain transition duration-300 group-hover:scale-[1.01]"
+          className="object-contain"
           priority={index === 0}
         />
       </button>
       <p className="mt-3 text-sm text-muted">
-        <span className="font-mono text-xs">
+        <span className="font-mono text-[13px] text-faint tabular-nums">
           {index + 1}/{shots.length}
         </span>{" "}
         {shot.caption}
@@ -57,8 +57,8 @@ export function Gallery({ shots, title, label, openFull }: Props) {
             onClick={() => setIndex(i)}
             aria-label={s.caption}
             aria-current={i === index}
-            className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-md border bg-surface transition ${
-              i === index ? "border-accent ring-2 ring-accent/30" : "border-line opacity-70 hover:opacity-100"
+            className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-md border bg-surface transition-opacity duration-150 ease-out ${
+              i === index ? "border-ink" : "border-line opacity-60 hover:opacity-100"
             }`}
           >
             <Image src={s.src} alt="" fill sizes="96px" className="object-cover object-top" />

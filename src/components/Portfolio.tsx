@@ -4,8 +4,8 @@ import { Gallery } from "./Gallery";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-20 border-t border-line py-14 md:grid md:grid-cols-[180px_1fr] md:gap-10 md:py-20">
-      <h2 className="mb-8 font-mono text-xs uppercase tracking-[0.14em] text-muted md:mb-0 md:pt-1">{title}</h2>
+    <section id={id} className="scroll-mt-20 border-t border-line py-16 md:grid md:grid-cols-[180px_1fr] md:gap-10 md:py-24">
+      <h2 className="mb-8 text-sm text-muted md:mb-0 md:pt-1">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>
   );
@@ -17,18 +17,23 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1 font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+      className="inline-flex items-center gap-1 text-accent underline decoration-accent/30 underline-offset-4 transition-colors duration-150 ease-out hover:decoration-accent"
     >
       {children} <span aria-hidden>↗</span>
     </a>
   );
 }
 
-function ProjectCard({ p, c }: { p: Project; c: Content }) {
+// Записи в журнале: «№ 01», «№ 02»
+const entry = (i: number) => `№ ${String(i + 1).padStart(2, "0")}`;
+
+function ProjectCard({ p, i, c }: { p: Project; i: number; c: Content }) {
   return (
     <article id={p.id} className="scroll-mt-20">
-      <p className="font-mono text-xs text-muted">{p.meta}</p>
-      <h3 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">{p.title}</h3>
+      <p className="font-mono text-[13px] leading-5 text-faint">
+        <span className="text-ink">{entry(i)}</span> · {p.meta}
+      </p>
+      <h3 className="mt-3 font-serif text-3xl font-medium tracking-[-0.01em] md:text-4xl">{p.title}</h3>
       <p className="mt-4 max-w-2xl text-[17px] leading-relaxed">{p.summary}</p>
 
       {p.shots && (
@@ -71,23 +76,19 @@ function ProjectCard({ p, c }: { p: Project; c: Content }) {
 
       <ul className="mt-8 max-w-2xl space-y-3">
         {p.points.map(point => (
-          <li key={point} className="relative pl-5 leading-relaxed text-ink/90 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent">
+          <li key={point} className="relative pl-5 leading-relaxed before:absolute before:left-0 before:text-faint before:content-['–']">
             {point}
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-wrap items-center gap-2">
-        <span className="sr-only">{c.ui.stack}:</span>
-        {p.stack.map(s => (
-          <span key={s} className="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">
-            {s}
-          </span>
-        ))}
-      </div>
+      <p className="mt-6 font-mono text-[13px] leading-5 text-faint">
+        <span className="sr-only">{c.ui.stack}: </span>
+        {p.stack.join(" · ")}
+      </p>
 
       {(p.links || p.note) && (
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
           {p.links?.map(l => (
             <ExternalLink key={l.href} href={l.href}>
               {l.label}
@@ -103,15 +104,15 @@ function ProjectCard({ p, c }: { p: Project; c: Content }) {
 export function Portfolio({ c }: { c: Content }) {
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-line bg-bg/85 backdrop-blur">
-        <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-          <a href="#top" className="shrink-0 font-bold tracking-tight">
+      <header className="sticky top-0 z-10 border-b border-line bg-bg">
+        <nav className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 md:px-8">
+          <a href="#top" className="shrink-0 font-medium">
             {c.hero.name}
           </a>
-          <ul className="hidden gap-6 text-sm text-muted sm:flex">
+          <ul className="hidden gap-6 text-[15px] text-muted sm:flex">
             {c.nav.map(n => (
-              <li key={n.href} className="shrink-0">
-                <a href={n.href} className="hover:text-ink">
+              <li key={n.href}>
+                <a href={n.href} className="transition-colors duration-150 ease-out hover:text-ink">
                   {n.label}
                 </a>
               </li>
@@ -121,10 +122,10 @@ export function Portfolio({ c }: { c: Content }) {
       </header>
 
       <main id="top" className="mx-auto max-w-5xl px-4 md:px-8">
-        <div className="pb-14 pt-16 md:pb-20 md:pt-24">
-          <p className="font-mono text-sm text-accent">{c.hero.role}</p>
-          <h1 className="mt-4 text-5xl font-extrabold tracking-tight md:text-7xl">{c.hero.name}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/85 md:text-xl">{c.hero.intro}</p>
+        <div className="pb-16 pt-16 md:pb-24 md:pt-28">
+          <p className="font-mono text-[13px] leading-5 text-faint">{c.hero.role}</p>
+          <h1 className="mt-5 font-serif text-5xl font-medium leading-[1.04] tracking-[-0.03em] md:text-7xl">{c.hero.name}</h1>
+          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl md:leading-relaxed">{c.hero.intro}</p>
           <div className="mt-6 flex gap-6">
             {c.hero.links.map(l => (
               <ExternalLink key={l.href} href={l.href}>
@@ -133,56 +134,47 @@ export function Portfolio({ c }: { c: Content }) {
             ))}
           </div>
 
-          <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-4">
+          <dl className="mt-16 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-line pt-8 md:grid-cols-4">
             {c.stats.map(s => (
-              <div key={s.label} className="bg-surface p-5">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-3xl font-extrabold tracking-tight text-accent md:text-4xl">{s.value}</dd>
-                <dd aria-hidden className="mt-1 text-sm leading-snug text-muted">
-                  {s.label}
-                </dd>
+              <div key={s.label} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-sm leading-snug text-muted">{s.label}</dt>
+                <dd className="font-serif text-4xl font-medium tabular-nums">{s.value}</dd>
               </div>
             ))}
           </dl>
         </div>
 
         <Section id="projects" title={c.sections.projects}>
-          <div className="space-y-20">
-            {c.projects.map(p => (
-              <ProjectCard key={p.id} p={p} c={c} />
+          <div className="space-y-24">
+            {c.projects.map((p, i) => (
+              <ProjectCard key={p.id} p={p} i={i} c={c} />
             ))}
           </div>
         </Section>
 
         <Section id="ai" title={c.sections.ai}>
           <p className="max-w-2xl text-[17px] leading-relaxed">{c.ai.intro}</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <dl className="mt-8 border-b border-line">
             {c.ai.points.map(a => (
-              <div key={a.title} className="rounded-xl border border-line bg-surface p-5">
-                <h3 className="font-bold">{a.title}</h3>
-                <p className="mt-2 leading-relaxed text-muted">{a.text}</p>
+              <div key={a.title} className="grid gap-1 border-t border-line py-5 md:grid-cols-[220px_1fr] md:gap-8">
+                <dt className="font-medium">{a.title}</dt>
+                <dd className="leading-relaxed text-muted">{a.text}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Section>
 
         <Section id="study" title={c.sections.study}>
-          <h3 className="text-xl font-bold">{c.study.place}</h3>
+          <h3 className="text-xl font-medium">{c.study.place}</h3>
           <p className="mt-3 max-w-2xl leading-relaxed">{c.study.text}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {c.study.interests.map(i => (
-              <li key={i} className="rounded-full bg-accent-soft px-3 py-1 text-sm text-accent">
-                {i}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 text-muted">{c.study.interests.join(" · ")}</p>
         </Section>
 
         <Section id="learn" title={c.sections.learn}>
           <ol className="max-w-2xl space-y-4">
             {c.learn.map((l, i) => (
               <li key={l} className="flex gap-4 leading-relaxed">
-                <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pt-0.5 font-mono text-[13px] text-faint tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <span>{l}</span>
               </li>
             ))}
