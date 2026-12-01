@@ -96,9 +96,10 @@ export const ru: Content = {
         "Курс по бэкенду, который я собрал под свой дипломный проект: 7 тем по Python, 13 по алгоритмам и 16 по Django и инфраструктуре. В каждой теме есть теория, визуализация, задачи с ACMP и мини-проект.",
       points: [
         "Для ИИ в курсе есть режим ментора (mentor/CLAUDE.md). Claude подсказывает по шагам и делает ревью, а код пишу я сам: на защите диплома мне придётся объяснять каждый файл.",
-        "Курс уже выложен на Vercel. Дальше переношу его на Next.js, чтобы был вход через Google и прогресс хранился в Firebase. Каждый шаг делаю отдельным pull request.",
+        "Курс выложен на Vercel, а прогресс хранится в Firebase: вход через Google, отметки задач в Firestore. Правила базы пускают человека только к его собственному документу.",
+        "Каждую доработку делаю отдельной веткой и pull request: сначала смотрю превью на Vercel, потом мёржу. Следующий шаг — перенести курс на Next.js.",
       ],
-      stack: ["Python", "JavaScript", "HTML/CSS", "Vercel"],
+      stack: ["Python", "JavaScript", "Firebase Auth", "Firestore", "Vercel"],
       links: [
         { label: "Открыть курс", href: "https://backend-lab-zeta.vercel.app" },
         { label: "Код на GitHub", href: "https://github.com/paranoia3/backend-lab" },

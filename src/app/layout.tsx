@@ -8,9 +8,17 @@ const sans = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin", "cyrill
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "500"] });
 const serif = Literata({ variable: "--font-literata", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "500"] });
 
+// Картинку превью Next.js берёт из opengraph-image.png, адрес сайта — из переменной Vercel
 export const metadata: Metadata = {
   title: ru.meta.title,
   description: ru.meta.description,
+  openGraph: {
+    type: "website",
+    locale: "ru_RU",
+    title: ru.meta.title,
+    description: ru.meta.description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
