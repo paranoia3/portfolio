@@ -186,5 +186,10 @@ export const ru: Content = {
     gallery: "Скриншоты",
     openFull: "Открыть в полном размере",
     stack: "Стек",
+    prev: "Предыдущий скриншот",
+    next: "Следующий скриншот",
+    close: "Закрыть",
+    entry: "№",
+    switchLang: { label: "English", href: "/en", lang: "en" },
   },
 };
