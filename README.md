@@ -2,6 +2,8 @@
 
 Страница о себе: проекты, учёба и то, чему я хочу научиться. Сделана с Claude Code.
 
+Живая версия: https://yerkegali.vercel.app
+
 Стек: Next.js 16 (App Router), TypeScript, Tailwind CSS 4, деплой на Vercel.
 
 ## Запуск

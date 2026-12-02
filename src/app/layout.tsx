@@ -8,8 +8,9 @@ const sans = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin", "cyrill
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "500"] });
 const serif = Literata({ variable: "--font-literata", subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "500"] });
 
-// Картинку превью Next.js берёт из opengraph-image.png, адрес сайта — из переменной Vercel
+// Картинку превью Next.js берёт из opengraph-image.png
 export const metadata: Metadata = {
+  metadataBase: new URL("https://yerkegali.vercel.app"),
   title: ru.meta.title,
   description: ru.meta.description,
   openGraph: {
