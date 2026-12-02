@@ -45,5 +45,16 @@ export type Content = {
   learn: string[];
   contacts: { text: string; links: Link[] };
   footer: { text: string; source: Link };
-  ui: { gallery: string; openFull: string; stack: string };
+  ui: {
+    gallery: string;
+    openFull: string;
+    stack: string;
+    prev: string;
+    next: string;
+    close: string;
+    // знак номера записи в журнале: «№ 01» / «No. 01»
+    entry: string;
+    // ссылка на другую языковую версию в шапке
+    switchLang: Link & { lang: string };
+  };
 };

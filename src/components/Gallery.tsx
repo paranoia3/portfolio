@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { Shot } from "@/content/types";
+import type { Content, Shot } from "@/content/types";
 
-type Props = { shots: Shot[]; title: string; label: string; openFull: string };
+type Props = { shots: Shot[]; title: string; ui: Content["ui"] };
 
-export function Gallery({ shots, title, label, openFull }: Props) {
+export function Gallery({ shots, title, ui }: Props) {
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const shot = shots[index];
@@ -30,7 +30,7 @@ export function Gallery({ shots, title, label, openFull }: Props) {
         type="button"
         onClick={() => dialog.current?.showModal()}
         className="relative block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-surface"
-        aria-label={`${openFull}: ${shot.caption}`}
+        aria-label={`${ui.openFull}: ${shot.caption}`}
       >
         <Image
           src={shot.src}
@@ -48,7 +48,7 @@ export function Gallery({ shots, title, label, openFull }: Props) {
         {shot.caption}
       </p>
 
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-2" role="list" aria-label={label}>
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-2" role="list" aria-label={ui.gallery}>
         {shots.map((s, i) => (
           <button
             key={s.src}
@@ -82,13 +82,13 @@ export function Gallery({ shots, title, label, openFull }: Props) {
           <div className="mt-3 flex items-center justify-between gap-4 text-sm text-white">
             <span>{shot.caption}</span>
             <span className="flex shrink-0 gap-2">
-              <button type="button" onClick={() => go(-1)} className="rounded-md bg-white/15 px-3 py-1 hover:bg-white/25" aria-label="←">
+              <button type="button" onClick={() => go(-1)} className="rounded-md bg-white/15 px-3 py-1 hover:bg-white/25" aria-label={ui.prev}>
                 ←
               </button>
-              <button type="button" onClick={() => go(1)} className="rounded-md bg-white/15 px-3 py-1 hover:bg-white/25" aria-label="→">
+              <button type="button" onClick={() => go(1)} className="rounded-md bg-white/15 px-3 py-1 hover:bg-white/25" aria-label={ui.next}>
                 →
               </button>
-              <button type="button" onClick={() => dialog.current?.close()} className="rounded-md bg-white/15 px-3 py-1 hover:bg-white/25" aria-label="✕">
+              <button type="button" onClick={() => dialog.current?.close()} className="rounded-md bg-white/15 px-3 py-1 hover:bg-white/25" aria-label={ui.close}>
                 ✕
               </button>
             </span>

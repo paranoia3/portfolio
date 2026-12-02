@@ -25,20 +25,20 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 }
 
 // Записи в журнале: «№ 01», «№ 02»
-const entry = (i: number) => `№ ${String(i + 1).padStart(2, "0")}`;
+const entry = (mark: string, i: number) => `${mark} ${String(i + 1).padStart(2, "0")}`;
 
 function ProjectCard({ p, i, c }: { p: Project; i: number; c: Content }) {
   return (
     <article id={p.id} className="scroll-mt-20">
       <p className="font-mono text-[13px] leading-5 text-faint">
-        <span className="text-ink">{entry(i)}</span> · {p.meta}
+        <span className="text-ink">{entry(c.ui.entry, i)}</span> · {p.meta}
       </p>
       <h3 className="mt-3 font-serif text-3xl font-medium tracking-[-0.01em] md:text-4xl">{p.title}</h3>
       <p className="mt-4 max-w-2xl text-[17px] leading-relaxed">{p.summary}</p>
 
       {p.shots && (
         <div className="mt-8">
-          <Gallery shots={p.shots} title={p.title} label={c.ui.gallery} openFull={c.ui.openFull} />
+          <Gallery shots={p.shots} title={p.title} ui={c.ui} />
         </div>
       )}
 
@@ -109,15 +109,25 @@ export function Portfolio({ c }: { c: Content }) {
           <a href="#top" className="shrink-0 font-medium">
             {c.hero.name}
           </a>
-          <ul className="hidden gap-6 text-[15px] text-muted sm:flex">
-            {c.nav.map(n => (
-              <li key={n.href}>
-                <a href={n.href} className="transition-colors duration-150 ease-out hover:text-ink">
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="flex items-center gap-6">
+            <ul className="hidden gap-6 text-[15px] text-muted md:flex">
+              {c.nav.map(n => (
+                <li key={n.href}>
+                  <a href={n.href} className="transition-colors duration-150 ease-out hover:text-ink">
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={c.ui.switchLang.href}
+              hrefLang={c.ui.switchLang.lang}
+              lang={c.ui.switchLang.lang}
+              className="rounded-md border border-line px-2.5 py-1 text-sm text-muted transition-colors duration-150 ease-out hover:bg-raised hover:text-ink"
+            >
+              {c.ui.switchLang.label}
+            </a>
+          </div>
         </nav>
       </header>
 
